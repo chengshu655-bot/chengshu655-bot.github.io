@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>weeiw</title>
+  <meta name="description" content="weeiw 的小站，记录项目、笔记和想法。">
+  <meta name="theme-color" content="#0b0d12">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230b0d12'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%237de2c3'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0b0d12;
+      --card: rgba(20, 24, 33, 0.72);
+      --line: rgba(255, 255, 255, 0.09);
+      --text: #eef2f6;
+      --muted: #9aa6b6;
+      --accent: #7de2c3;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { min-height: 100%; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px 20px;
+      color: var(--text);
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background:
+        radial-gradient(900px 520px at 12% -10%, rgba(125, 226, 195, 0.16), transparent 62%),
+        radial-gradient(760px 500px at 100% 110%, rgba(103, 143, 255, 0.16), transparent 60%),
+        var(--bg);
+    }
+
+    main {
+      width: min(100%, 760px);
+      padding: clamp(28px, 6vw, 64px);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      background: var(--card);
+      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(14px);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 0 0 22px;
+      padding: 7px 13px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: var(--muted);
+      font: 500 13px/1 ui-monospace, "SFMono-Regular", Consolas, monospace;
+      letter-spacing: 0.04em;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px rgba(125, 226, 195, 0.14);
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(58px, 13vw, 124px);
+      font-weight: 800;
+      line-height: 0.95;
+      letter-spacing: -0.055em;
+      background: linear-gradient(110deg, #ffffff 20%, var(--accent) 95%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .lead {
+      margin: 32px 0 10px;
+      font-size: clamp(20px, 3vw, 26px);
+      font-weight: 650;
+      letter-spacing: 0.01em;
+    }
+
+    .body {
+      margin: 0;
+      max-width: 34em;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.85;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 32px;
+    }
+
+    a.btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      color: #07120f;
+      background: var(--accent);
+      font-weight: 650;
+      font-size: 15px;
+      text-decoration: none;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    a.btn:hover {
+      transform: translateY(-1px);
+      opacity: 0.9;
+    }
+
+    footer {
+      margin-top: 44px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      color: #7d8999;
+      font: 400 13px/1.6 ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      a.btn { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <p class="eyebrow"><span class="dot" aria-hidden="true"></span>weeiw.qqc.me</p>
+    <h1>weeiw</h1>
+    <p class="lead">一个刚刚上线的小站。</p>
+    <p class="body">这里会慢慢放进我的项目、笔记和想法。现在先把门牌挂好，欢迎下次再来看看。</p>
+    <div class="links">
+      <a class="btn" href="https://github.com/chengshu655-bot" target="_blank" rel="noopener">GitHub ↗</a>
+    </div>
+    <footer>© 2026 weeiw · Hosted on GitHub Pages</footer>
+  </main>
+</body>
+</html>
