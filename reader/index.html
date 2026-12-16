@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="paper" data-font="serif">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>津巴多普通心理学（第8版） · weeiw 书房</title>
+  <meta name="description" content="《津巴多普通心理学（第8版）》在线阅读：菲利普·津巴多、罗伯特·约翰逊、薇薇安·麦卡恩 著，傅小兰 等译。支持目录、全文检索、多主题与字号调节。">
+  <meta name="theme-color" id="themeColorMeta" content="#f4eee2">
+  <meta property="og:title" content="津巴多普通心理学（第8版） · 在线阅读">
+  <meta property="og:description" content="在 weeiw 书房打开这本心理学入门经典，支持目录、全文搜索与沉浸阅读。">
+  <meta property="og:type" content="book">
+  <meta property="og:image" content="https://weeiw.qqc.me/reader/cover.webp">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101318'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%2379e3c4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="reader.css">
+  <script src="book-data.js" defer></script>
+  <script src="reader.js" defer></script>
+</head>
+<body>
+  <div class="splash" id="splash">
+    <div class="splash-inner">
+      <div class="splash-cover"><img src="cover.webp" alt="《津巴多普通心理学（第8版）》封面"></div>
+      <div class="splash-text">
+        <span class="splash-eyebrow">WEEIW LIBRARY · 在线书房</span>
+        <h1>津巴多普通心理学</h1>
+        <p class="splash-sub">第 8 版 · 菲利普·津巴多 等 著 · 傅小兰 等 译</p>
+        <p class="splash-author">正在整理书页，请稍候</p>
+        <div class="splash-loader"><div id="splashBar"></div></div>
+        <p class="splash-status" id="splashStatus">正在打开书本…</p>
+      </div>
+    </div>
+  </div>
+
+  <header class="topbar" id="topbar">
+    <div class="topbar-left">
+      <button class="icon-btn" id="btnToc" type="button" aria-label="打开或收起目录" aria-controls="sidebar" aria-expanded="false" title="目录">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h11"/></svg>
+      </button>
+      <a class="brand" href="/" title="回到 weeiw 首页" aria-label="weeiw 首页">
+        <span class="brand-dot" aria-hidden="true"></span><span>weeiw</span>
+      </a>
+      <span class="topbar-divider" aria-hidden="true"></span>
+      <div class="book-meta-mini">
+        <span class="book-title-mini">津巴多普通心理学</span>
+        <span class="chapter-title-mini" id="chapterMini">正在打开…</span>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <button class="icon-btn" id="btnSearch" type="button" aria-label="搜索全书" title="搜索全书（/）">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
+      </button>
+      <button class="icon-btn" id="btnSettings" type="button" aria-label="阅读设置" aria-controls="settingsPanel" aria-expanded="false" title="阅读设置">
+        <span class="aa-icon" aria-hidden="true">Aa</span>
+      </button>
+      <span class="progress-pill" id="progressPill" aria-label="全书阅读进度">0%</span>
+    </div>
+    <div class="top-progress" aria-hidden="true"><div id="progressBar"></div></div>
+  </header>
+
+  <div class="backdrop" id="backdrop" aria-hidden="true"></div>
+
+  <aside class="sidebar" id="sidebar" aria-label="书籍目录">
+    <div class="book-head">
+      <div class="book-head-cover"><img src="cover.webp" alt="书籍封面"></div>
+      <div class="book-head-info">
+        <span class="library-eyebrow">WEEIW LIBRARY</span>
+        <h2>津巴多普通心理学</h2>
+        <p class="book-sub">第 8 版<br>菲利普·津巴多 等 著 · 傅小兰 等 译</p>
+        <div class="book-badges">
+          <span class="mini-badge">14 章</span>
+          <span class="mini-badge">约 87 万字</span>
+          <span class="mini-badge">在线阅读</span>
+        </div>
+      </div>
+    </div>
+    <div class="toc-head"><span>目录</span><span class="toc-count" id="tocCount"></span></div>
+    <nav id="tocNav" aria-label="章节目录"></nav>
+    <div class="sidebar-foot"><span>weeiw 书房 · 静心阅读</span><span id="sidebarProgress">已读 0%</span></div>
+  </aside>
+
+  <main class="stage" id="stage">
+    <div class="stage-inner">
+      <div class="reader-mark" aria-hidden="true">
+        <span class="dot"></span><span>WEEIW LIBRARY</span><span class="line"></span><span id="chapterPosition">1 / 108</span>
+      </div>
+      <article id="content" class="book-content calibre" aria-live="polite"></article>
+      <nav class="chapter-nav" aria-label="章节切换">
+        <button class="nav-card prev" id="btnPrev" type="button">
+          <span class="nav-dir">← 上一章</span>
+          <span class="nav-title" id="prevTitle"></span>
+        </button>
+        <button class="nav-card next" id="btnNext" type="button">
+          <span class="nav-dir">下一章 →</span>
+          <span class="nav-title" id="nextTitle"></span>
+        </button>
+      </nav>
+      <footer class="stage-footer">
+        《津巴多普通心理学（第8版）》 · 在线阅读<br>
+        <span class="keyboard-hint">键盘 ← / → 翻章 · 按 / 检索全书 · </span>点击插图可放大查看
+      </footer>
+    </div>
+  </main>
+
+  <button class="fab" id="btnTop" type="button" aria-label="回到顶部" title="回到顶部" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+  </button>
+
+  <div class="popover" id="settingsPanel" role="dialog" aria-label="阅读设置" hidden>
+    <div class="popover-head">
+      <h3>阅读设置</h3>
+      <button class="text-btn" id="btnResetSettings" type="button">恢复默认</button>
+    </div>
+    <div class="setting-group">
+      <div class="setting-label"><span>主题</span></div>
+      <div class="theme-grid" role="group" aria-label="阅读主题">
+        <button class="theme-option" type="button" data-theme-opt="paper"><span class="swatch swatch-paper"></span>纸感</button>
+        <button class="theme-option" type="button" data-theme-opt="light"><span class="swatch swatch-light"></span>素白</button>
+        <button class="theme-option" type="button" data-theme-opt="sepia"><span class="swatch swatch-sepia"></span>护眼</button>
+        <button class="theme-option" type="button" data-theme-opt="dark"><span class="swatch swatch-dark"></span>暗夜</button>
+      </div>
+    </div>
+    <div class="setting-group">
+      <div class="setting-label"><span>字号</span><output id="fontSizeValue" for="fontRange">19 px</output></div>
+      <div class="stepper">
+        <button class="step-btn" id="fontMinus" type="button" aria-label="减小字号">A−</button>
+        <input id="fontRange" type="range" min="16" max="28" step="1" value="19" aria-label="字号大小">
+        <button class="step-btn" id="fontPlus" type="button" aria-label="增大字号">A+</button>
+      </div>
+    </div>
+    <div class="setting-group">
+      <div class="setting-label"><span>正文字体</span></div>
+      <div class="segmented" role="group" aria-label="正文字体">
+        <button type="button" data-font-opt="serif">宋体</button>
+        <button type="button" data-font-opt="sans">黑体</button>
+      </div>
+    </div>
+    <div class="setting-group">
+      <div class="setting-label"><span>行间距</span></div>
+      <div class="segmented" role="group" aria-label="行间距">
+        <button type="button" data-lineheight-opt="1.65">紧凑</button>
+        <button type="button" data-lineheight-opt="1.9">舒适</button>
+        <button type="button" data-lineheight-opt="2.15">宽松</button>
+      </div>
+    </div>
+    <div class="setting-group">
+      <div class="setting-label"><span>页面宽度</span></div>
+      <div class="segmented" role="group" aria-label="页面宽度">
+        <button type="button" data-width-opt="620">窄</button>
+        <button type="button" data-width-opt="720">适中</button>
+        <button type="button" data-width-opt="840">宽</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-label="全书搜索" hidden>
+    <div class="search-panel">
+      <div class="search-head">
+        <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4.2-4.2"/></svg>
+        <input id="searchInput" type="search" inputmode="search" enterkeyhint="search" placeholder="搜索全书内容，例如：记忆、安慰剂效应…" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="搜索关键词">
+        <button class="icon-btn" id="btnCloseSearch" type="button" aria-label="关闭搜索">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+        </button>
+      </div>
+      <div class="search-meta" id="searchMeta">输入关键词，在全书正文中检索</div>
+      <div class="search-results" id="searchResults" role="list"></div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="图片预览" hidden>
+    <div class="lightbox-top">
+      <span id="lightboxCaption"></span>
+      <button class="icon-btn" id="btnCloseLightbox" type="button" aria-label="关闭图片预览" title="关闭（Esc）">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <div class="lightbox-stage" id="lightboxStage"><img id="lightboxImg" alt=""></div>
+    <div class="lightbox-tools">
+      <button class="lb-btn" id="btnZoomOut" type="button" aria-label="缩小图片">−</button>
+      <span id="zoomLabel">100%</span>
+      <button class="lb-btn" id="btnZoomIn" type="button" aria-label="放大图片">＋</button>
+      <button class="lb-btn" id="btnZoomReset" type="button">适应屏幕</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <noscript><div style="position:fixed;inset:0;z-index:300;background:#f4eee2;color:#2c2823;padding:40px;text-align:center">阅读器需要启用 JavaScript 才能运行。</div></noscript>
+</body>
+</html>
