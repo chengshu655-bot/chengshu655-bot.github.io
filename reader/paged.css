@@ -1,0 +1,373 @@
+/* ==========================================================================
+   weeiw 书房 · 翻页模式
+   Loaded after reader.css. The book is laid out as real CSS columns:
+   every screenful is one column ("page"), and a page turn slides the
+   column track horizontally by exactly one viewport + column-gap.
+   ========================================================================== */
+
+html { scrollbar-gutter: auto; }
+html, body { height: 100%; overflow: hidden; }
+body { min-height: 0; overscroll-behavior: none; }
+
+/* --------------------------------------------------------------------------
+   Stage layout: viewport-fixed, one page + bottom pager bar
+   -------------------------------------------------------------------------- */
+.stage {
+  position: fixed;
+  top: var(--topbar-h);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 0;
+  padding-top: 0;
+  overflow: hidden;
+  display: flex;
+  background: var(--bg);
+  transition: none;
+}
+@supports (height: 100svh) {
+  .stage {
+    bottom: auto;
+    height: calc(100svh - var(--topbar-h));
+  }
+}
+
+.stage-inner {
+  flex: 1;
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  height: 100%;
+  min-height: 0;
+  margin: 0;
+  padding: 18px 32px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.page-viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  width: min(100%, var(--reader-width));
+  overflow: hidden;
+  outline: none;
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* --------------------------------------------------------------------------
+   The page track: one tall CSS multi-column box, shifted horizontally
+   -------------------------------------------------------------------------- */
+.book-content.calibre.page-flow {
+  display: block;
+  width: var(--page-flow-w);
+  height: var(--page-flow-h);
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: visible;
+  column-width: var(--page-flow-w);
+  column-gap: var(--page-gap);
+  column-fill: auto;
+  -webkit-column-width: var(--page-flow-w);
+  -webkit-column-gap: var(--page-gap);
+  -webkit-column-fill: auto;
+  transform: translate3d(0, 0, 0);
+  transition: transform .32s cubic-bezier(.22, .61, .36, 1), color .25s ease;
+  will-change: transform;
+  -webkit-user-select: text;
+  user-select: text;
+}
+.book-content.page-flow.instant { transition: none !important; }
+.book-content.page-flow * { box-sizing: border-box; }
+
+/* Keep readable block units together where possible */
+.book-content.page-flow h1,
+.book-content.page-flow h2,
+.book-content.page-flow h3,
+.book-content.page-flow h4 {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.book-content.page-flow p {
+  orphans: 2;
+  widows: 2;
+}
+.book-content.page-flow li {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.book-content.page-flow .keep-block {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.book-content.page-flow .kindle-cn-blockquote,
+.book-content.page-flow .kindle-cn-frame-shadow {
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+.book-content.page-flow p.kindle-cn-para-left,
+.book-content.page-flow p.kindle-cn-para-left1,
+.book-content.page-flow p.kindle-cn-para-no-indent {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+
+/* --------------------------------------------------------------------------
+   Cover & illustrations inside columns
+   -------------------------------------------------------------------------- */
+.book-content.page-flow .cover-figure {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: calc(var(--page-flow-h) - 2px);
+  margin: 0;
+  padding: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.book-content.page-flow .cover-figure img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: calc(var(--page-flow-h) - 18px);
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 22px 50px rgba(0, 0, 0, .26), 0 2px 8px rgba(0, 0, 0, .12);
+  cursor: zoom-in;
+}
+
+.book-content.page-flow .kindle-cn-bodycontent-div-alone {
+  display: block;
+  width: 100%;
+  margin: 1.15em 0 1.05em;
+  text-align: center;
+  text-indent: 0;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+.book-content.page-flow .kindle-cn-bodycontent-div-alone img,
+.book-content.page-flow .kindle-cn-bodycontent-image-alone,
+.book-content.page-flow .kindle-cn-bodycontent-image-alone1,
+.book-content.page-flow .kindle-cn-bodycontent-image-alone2 {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: calc(var(--page-flow-h) - 126px);
+  margin: 0 auto;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 2px 14px rgba(0, 0, 0, .08);
+  cursor: zoom-in;
+  transition: box-shadow .2s ease;
+}
+.book-content.page-flow .kindle-cn-bodycontent-div-alone img:hover {
+  transform: none;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, .14);
+}
+.book-content.page-flow .kindle-cn-picture-txt-withfewcharactors {
+  margin: .62em auto .1em;
+  line-height: 1.62;
+}
+.book-content.page-flow .qrcode {
+  break-inside: avoid;
+  page-break-inside: avoid;
+  margin: 1em 0 .9em;
+}
+.book-content.page-flow .qrcode .qrcode1 {
+  display: inline-block;
+  width: 150px;
+  max-width: 55%;
+  height: auto;
+  cursor: zoom-in;
+}
+
+/* --------------------------------------------------------------------------
+   In-book contents page: block layout so it can flow across many pages
+   -------------------------------------------------------------------------- */
+.book-content.page-flow .inline-toc { padding-top: 0; }
+.book-content.page-flow .inline-toc-head {
+  margin-bottom: 1.15em;
+  break-inside: avoid;
+  break-after: avoid;
+}
+.book-content.page-flow .inline-toc-list {
+  display: block;
+  gap: 0;
+}
+.book-content.page-flow .inline-toc-group {
+  display: block;
+  padding: .42em 0 .5em;
+  break-inside: auto;
+}
+.book-content.page-flow .inline-toc-link { display: block; }
+.book-content.page-flow .inline-toc-link.d1 {
+  break-after: avoid;
+  page-break-after: avoid;
+}
+.book-content.page-flow .inline-toc-sub,
+.book-content.page-flow .inline-toc-subs { display: block; }
+.book-content.page-flow .inline-toc-sub {
+  margin-top: .12em;
+  padding-left: 1.05em;
+  border-left: 1px solid var(--border);
+}
+
+/* --------------------------------------------------------------------------
+   Bottom pager bar
+   -------------------------------------------------------------------------- */
+.pager-bar {
+  flex: none;
+  width: min(100%, var(--reader-width));
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 7px 0 8px;
+  color: var(--muted);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.pager-btn {
+  appearance: none;
+  -webkit-appearance: none;
+  flex: none;
+  height: 40px;
+  min-width: 104px;
+  padding: 0 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: 600 13.5px/1 var(--ui-font);
+  letter-spacing: .02em;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .15s ease, color .15s ease, border-color .15s ease, transform .12s ease, box-shadow .15s ease;
+}
+.pager-btn svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.pager-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.pager-btn:active:not(:disabled) { transform: scale(.97); }
+.pager-btn:disabled { opacity: .3; cursor: default; }
+.pager-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.pager-btn.next:not(:disabled) {
+  color: var(--accent-contrast);
+  background: var(--accent);
+  border-color: var(--accent);
+}
+.pager-btn.next:hover:not(:disabled) {
+  color: var(--accent-contrast);
+  background: var(--accent);
+  filter: brightness(1.06);
+}
+html[data-theme="dark"] .pager-btn.next:not(:disabled) {
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-color: var(--accent);
+}
+
+.pager-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  overflow: hidden;
+}
+.page-label {
+  display: block;
+  color: var(--text);
+  font: 650 13px/1.35 var(--ui-font);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .035em;
+  white-space: nowrap;
+}
+.chapter-label {
+  display: block;
+  max-width: 100%;
+  color: var(--faint);
+  font-size: 11.5px;
+  line-height: 1.4;
+  letter-spacing: .015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Focus ring on whole page viewport only for keyboard users */
+.page-viewport:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: 4px; }
+
+/* --------------------------------------------------------------------------
+   Responsive page geometry
+   -------------------------------------------------------------------------- */
+@media (max-width: 820px) {
+  .stage-inner { padding-left: 24px; padding-right: 24px; }
+}
+@media (max-width: 680px) {
+  .stage-inner { padding: 10px 16px 2px; }
+  .pager-bar {
+    min-height: 58px;
+    gap: 8px;
+    padding: 4px 0 max(4px, env(safe-area-inset-bottom));
+  }
+  .pager-btn {
+    height: 38px;
+    min-width: 84px;
+    padding: 0 11px;
+    gap: 3px;
+    font-size: 12.5px;
+  }
+  .pager-btn svg { width: 15px; height: 15px; }
+  .pager-info { gap: 2px; }
+  .page-label { font-size: 12.5px; letter-spacing: .02em; }
+  .chapter-label { font-size: 10.5px; }
+}
+@media (max-width: 380px) {
+  .stage-inner { padding-left: 13px; padding-right: 13px; }
+  .pager-btn { min-width: 76px; padding: 0 9px; font-size: 12px; }
+  .pager-btn svg { width: 14px; height: 14px; }
+  .chapter-label { font-size: 10px; }
+}
+@media (max-height: 620px) {
+  .stage-inner { padding-top: 8px; }
+  .pager-bar { min-height: 50px; padding-top: 4px; padding-bottom: 3px; }
+  .pager-btn { height: 36px; }
+  .chapter-label { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .book-content.calibre.page-flow { transition: none !important; }
+  .pager-btn { transition: none !important; }
+}
