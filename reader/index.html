@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>津巴多普通心理学（第8版） · weeiw 书房</title>
-  <meta name="description" content="《津巴多普通心理学（第8版）》在线阅读：菲利普·津巴多、罗伯特·约翰逊、薇薇安·麦卡恩 著，傅小兰 等译。支持目录、全文检索、多主题与字号调节。">
+  <meta name="description" content="《津巴多普通心理学（第8版）》在线阅读：菲利普·津巴多、罗伯特·约翰逊、薇薇安·麦卡恩 著，傅小兰 等译。支持翻页阅读、目录、全文检索、多主题与字号调节。">
   <meta name="theme-color" id="themeColorMeta" content="#f4eee2">
   <meta property="og:title" content="津巴多普通心理学（第8版） · 在线阅读">
   <meta property="og:description" content="在 weeiw 书房打开这本心理学入门经典，支持目录、全文搜索与沉浸阅读。">
@@ -12,6 +12,7 @@
   <meta property="og:image" content="https://weeiw.qqc.me/reader/cover.webp">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23101318'/%3E%3Ccircle cx='32' cy='32' r='12' fill='%2379e3c4'/%3E%3C/svg%3E">
   <link rel="stylesheet" href="reader.css">
+  <link rel="stylesheet" href="paged.css">
   <script src="book-data.js" defer></script>
   <script src="reader.js" defer></script>
 </head>
@@ -79,30 +80,25 @@
 
   <main class="stage" id="stage">
     <div class="stage-inner">
-      <div class="reader-mark" aria-hidden="true">
-        <span class="dot"></span><span>WEEIW LIBRARY</span><span class="line"></span><span id="chapterPosition">1 / 108</span>
+      <div class="page-viewport" id="pageViewport" role="region" aria-label="正文阅读区" tabindex="0">
+        <article id="content" class="book-content calibre page-flow" aria-live="polite"></article>
       </div>
-      <article id="content" class="book-content calibre" aria-live="polite"></article>
-      <nav class="chapter-nav" aria-label="章节切换">
-        <button class="nav-card prev" id="btnPrev" type="button">
-          <span class="nav-dir">← 上一章</span>
-          <span class="nav-title" id="prevTitle"></span>
+      <footer class="pager-bar" aria-label="翻页控制">
+        <button class="pager-btn prev" id="btnPrevPage" type="button" aria-label="上一页" title="上一页（← / PageUp）">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 6-6 6 6 6"/></svg>
+          <span>上一页</span>
         </button>
-        <button class="nav-card next" id="btnNext" type="button">
-          <span class="nav-dir">下一章 →</span>
-          <span class="nav-title" id="nextTitle"></span>
+        <div class="pager-info">
+          <span class="page-label" id="pageLabel" aria-live="polite">第 1 / 1 页</span>
+          <span class="chapter-label" id="chapterLabel"></span>
+        </div>
+        <button class="pager-btn next" id="btnNextPage" type="button" aria-label="下一页" title="下一页（→ / 空格）">
+          <span>下一页</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg>
         </button>
-      </nav>
-      <footer class="stage-footer">
-        《津巴多普通心理学（第8版）》 · 在线阅读<br>
-        <span class="keyboard-hint">键盘 ← / → 翻章 · 按 / 检索全书 · </span>点击插图可放大查看
       </footer>
     </div>
   </main>
-
-  <button class="fab" id="btnTop" type="button" aria-label="回到顶部" title="回到顶部" hidden>
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
-  </button>
 
   <div class="popover" id="settingsPanel" role="dialog" aria-label="阅读设置" hidden>
     <div class="popover-head">
